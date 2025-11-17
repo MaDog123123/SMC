@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sara!</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5e1d7;
+        text-align: center;
+        color: #6a4f4d;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    .container {
+        position: relative;
+        max-width: 80%;
+        margin: auto;
+    }
+
+    .slideshow {
+        display: none;
+        position: relative;
+        width: 100%;
+        height: 400px;
+        overflow: hidden;
+    }
+
+    .slides {
+        display: flex;
+        transition: transform 1s ease-in-out;
+    }
+
+    .slide {
+        min-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .slide iframe {
+        width: 100%;
+        height: 400px;
+    }
+
+    .message {
+        display: none;
+        margin-top: 20px;
+        font-size: 1.2rem;
+        color: #6a4f4d;
+        line-height: 1.6;
+    }
+
+    .gift-box {
+        width: 150px;
+        height: 150px;
+        background-color: #f1c27d;
+        margin: 30px auto;
+        border-radius: 10px;
+        position: relative;
+        cursor: pointer;
+        transition: transform 1s ease;
+    }
+
+    .gift-box.open {
+        background-color: #ff6347;
+        transform: scale(1.1);
+    }
+
+    .gift-box::before {
+        content: '🎁';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2rem;
+    }
+
+    .gift-link {
+        display: none;
+        margin-top: 20px;
+        font-size: 1.2rem;
+        color: #ff6347;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .gift-link.show {
+        display: inline-block;
+    }
+
+    audio {
+        display: none;
+    }
+
+    /* Invisible overlay for autoplay */
+    #autoplayTrigger {
+        position: fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        z-index:9999;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="mainContent">
+
+    <div class="gift-box" id="giftBox"></div>
+
+    <div class="slideshow" id="slideshow">
+        <div class="slides" id="slides">
+
+            <div class="slide">
+                <iframe src="https://drive.google.com/file/d/1FzuIPLJVyPprXMBQJYC3vrJI0f2f6R_i/preview" allow="autoplay"></iframe>
+            </div>
+
+            <div class="slide">
+                <iframe src="https://drive.google.com/file/d/1FrlFLx96TrAU8V_1fnGsiUZTPd5VBPZN/preview" allow="autoplay"></iframe>
+            </div>
+
+            <div class="slide">
+                <iframe src="https://drive.google.com/file/d/10ZZ8r_899zXBo2E9w-YuW6lm7T9dgs2k/preview" allow="autoplay"></iframe>
+            </div>
+
+            <div class="slide">
+                <iframe src="https://drive.google.com/file/d/1SIbv_t4l2RGm1sBHiqTr_ZIYctKbjeQl/preview" allow="autoplay"></iframe>
+            </div>
+
+            <div class="slide">
+                <iframe src="https://drive.google.com/file/d/1DMvGciHipDPJ4cWyRIlzLlpZNQryhrQw/preview" allow="autoplay"></iframe>
+            </div>
+
+        </div>
+    </div>
+
+    <p class="message" id="birthdayMessage">
+        Happy 26th Birthday, Sara Mariessa ❤️<br><br>
+        From the moment we first met, and from the day we started this journey together,<br>
+        my life has never been the same.<br><br>
+        We’ve been through so much — all the ups and downs, misunderstandings, laughter,<br>
+        small fights, long talks, and everything in between.<br><br>
+        One thing always remains the same: I choose you, every single day.<br><br>
+        I’ve watched you grow, try new things, and work your way through so many things —<br>
+        from H&M, to the insurance company, then CIMB, Public Bank, and now back to H&M.<br><br>
+        No matter where you are, you shine. You’re hardworking, beautiful, smart, and stronger than you think.<br><br>
+        You’re my pretty, skinny blonde girl, and I’m grateful for every version of you<br>
+        that I get to love. Your kindness, your strength, your silly and stubborn moments —<br>
+        all of it is you. And all of you is what I want.<br><br>
+        Thank you for staying, for fighting for us, for trying even when things get hard.<br>
+        Thank you for being Sara — the girl who makes my world feel lighter.<br><br>
+        On your birthday, I hope you feel as loved as you truly are. Always.<br><br>
+        Happy Birthday, my love. ❤️<br>
+        Here’s to more memories, more laughter, more healing, and more years with you.
+    </p>
+
+    <a href="https://drive.google.com/file/d/1sgRw4MpEJMqp1AVPHiaLbLJ75-GaELor/preview"
+       target="_blank" id="giftLink" class="gift-link">
+        Open Your Birthday Present
+    </a>
+
+    <audio id="birthdaySong">
+        <source src="https://drive.google.com/uc?export=download&id=1sgRw4MpEJMqp1AVPHiaLbLJ75-GaELor" type="audio/mp3">
+    </audio>
+
+</div>
+
+<!-- Invisible overlay to trigger autoplay -->
+<div id="autoplayTrigger"></div>
+
+<script>
+    const giftBox = document.getElementById("giftBox");
+    const giftLink = document.getElementById("giftLink");
+    const slideshow = document.getElementById("slideshow");
+    const birthdayMessage = document.getElementById("birthdayMessage");
+    const birthdaySong = document.getElementById("birthdaySong");
+    const autoplayTrigger = document.getElementById("autoplayTrigger");
+
+    // Trigger a click to bypass mobile autoplay restrictions
+    function triggerAutoplay() {
+        birthdaySong.play().catch(() => {});
+        // Remove the overlay after triggering
+        autoplayTrigger.style.display = "none";
+    }
+
+    window.addEventListener('load', () => {
+        // Slight delay to ensure audio ready
+        setTimeout(triggerAutoplay, 500);
+    });
+
+    // Gift box interaction
+    giftBox.addEventListener("click", () => {
+        giftBox.classList.add("open");
+        slideshow.style.display = "block";
+        birthdayMessage.style.display = "block";
+        giftLink.classList.add("show");
+        birthdaySong.play().catch(() => {});
+    });
+
+    // Slideshow auto-play
+    let currentSlide = 0;
+    const slides = document.getElementById("slides");
+    const totalSlides = document.querySelectorAll(".slide").length;
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    setInterval(nextSlide, 3000);
+</script>
+
+</body>
+</html>
